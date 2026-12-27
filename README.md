@@ -1,9 +1,17 @@
-# cozy baking
+# 🍪 cozy baking 🧁
 
-## Setup
+this is a minecraft baking mod~
 
-For setup instructions, please see the [Fabric Documentation page](https://docs.fabricmc.net/develop/getting-started/creating-a-project#setting-up) related to the IDE that you are using.
+## current features~
+- nothing yet 😿
 
-## License
+## cow to install~
+1. install [fabric](https://fabricmc.net/use/installer/) for minecraft 26.4.x (or make a profile in your preferred launcher!!)
+2. download the latest jar from actions and add it to the mods folder
+3. add the latest [fabric language kotlin](https://modrinth.com/mod/fabric-language-kotlin/version/1.14.4+kotlin.2.5.0), also fabric api
 
-This template is available under the CC0 license. Feel free to learn from it and incorporate it in your own projects.
+## recipes~
+i recommend using [roughly enough items](https://modrinth.com/mod/rei)
+
+## licence~
+this mod uses the mit licence
