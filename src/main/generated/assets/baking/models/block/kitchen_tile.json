@@ -1,0 +1,6 @@
+{
+  "parent": "baking:block/cube_tile",
+  "textures": {
+    "all": "baking:block/kitchen_tile"
+  }
+}

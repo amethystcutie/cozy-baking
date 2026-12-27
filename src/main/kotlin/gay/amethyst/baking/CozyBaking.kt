@@ -9,7 +9,7 @@ import org.slf4j.LoggerFactory
 object CozyBaking : ModInitializer {
 	const val MOD_ID: String = "baking"
 
-	private val LOGGER = LoggerFactory.getLogger(MOD_ID)
+	val LOGGER = LoggerFactory.getLogger(MOD_ID)
 
 	override fun onInitialize() {
 		ModItems.init()

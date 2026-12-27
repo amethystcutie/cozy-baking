@@ -22,7 +22,7 @@ object ModBlocks {
 	// . ݁🍪 ۶ৎ ݁˖🧁. ݁ ~blocks here~ =^. .^= .🍰˚❆ .˚
 	// ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-	val KITCHEN_TILE = register("kitchen_tile", Blocks.POLISHED_CALCITE)
+	val KITCHEN_TILE = register("kitchen_tile", Blocks.POLISHED_CALCITE).set { model = BlockModel.CUBE_TILE }
 
 	// ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
