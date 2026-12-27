@@ -20,7 +20,7 @@ class ModEnglishLangProvider(packOutput: FabricPackOutput, registryLookup: Compl
 //			translationBuilder.add(block, data.name ?: data.id.snakeToTitle())
 //		}
 
-		packOutput.modContainer.findPath("assets/cozy_baking/lang/en_us.template.json").ifPresent {
+		packOutput.modContainer.findPath("assets/baking/lang/en_us.template.json").ifPresent {
 			translationBuilder.add(it)
 		}
 	}

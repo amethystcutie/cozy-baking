@@ -21,7 +21,7 @@ object ModItems {
 	val COZY_BAKING_TAB_KEY = ResourceKey.create(BuiltInRegistries.CREATIVE_MODE_TAB.key(), CozyBaking.id("creative_tab"))
 	val COZY_BAKING_TAB = FabricCreativeModeTab.builder()
 		.icon { ItemStack(Items.COOKIE) }
-		.title(Component.translatable("creativeTab.cozy_baking").withColor(TextColor.YELLOW))
+		.title(Component.translatable("creativeTab.baking").withColor(TextColor.YELLOW))
 		.build()
 
 	val items = mutableMapOf<Item, ItemData>()
