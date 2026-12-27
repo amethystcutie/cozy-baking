@@ -1,5 +1,6 @@
 package gay.amethyst.baking
 
+import gay.amethyst.baking.items.ModItems
 import net.fabricmc.api.ModInitializer
 import net.minecraft.resources.Identifier
 import org.slf4j.LoggerFactory
@@ -10,6 +11,7 @@ object CozyBaking : ModInitializer {
 	private val LOGGER = LoggerFactory.getLogger(MOD_ID)
 
 	override fun onInitialize() {
+		ModItems.init()
 	}
 
 	fun id(path: String): Identifier
