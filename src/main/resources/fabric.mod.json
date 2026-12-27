@@ -1,0 +1,51 @@
+{
+	"schemaVersion": 1,
+	"id": "baking",
+	"version": "${version}",
+	"name": "cozy baking",
+	"description": "baking mod!!!",
+	"authors": [
+		"amethystcutie"
+	],
+	"contact": {
+		"homepage": "https://amethyst.gay/",
+		"sources": "https://github.com/amethystcutie/cozy-baking"
+	},
+	"license": "CC0-1.0",
+	"icon": "assets/baking/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			{
+				"value": "gay.amethyst.baking.CozyBaking",
+				"adapter": "kotlin"
+			}
+		],
+		"client": [
+			{
+				"value": "gay.amethyst.baking.client.CozyBakingClient",
+				"adapter": "kotlin"
+			}
+		],
+		"fabric-datagen": [
+			{
+				"value": "gay.amethyst.baking.client.CozyBakingDataGenerator",
+				"adapter": "kotlin"
+			}
+		]
+	},
+	"mixins": [
+		"baking.mixins.json",
+		{
+			"config": "baking.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": ">=26.4 <26.5",
+		"java": ">=25",
+		"fabric-api": "*",
+		"fabric-language-kotlin": "*"
+	}
+}
