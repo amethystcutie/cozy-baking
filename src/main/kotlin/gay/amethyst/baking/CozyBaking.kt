@@ -1,5 +1,6 @@
 package gay.amethyst.baking
 
+import gay.amethyst.baking.blocks.ModBlocks
 import gay.amethyst.baking.items.ModItems
 import net.fabricmc.api.ModInitializer
 import net.minecraft.resources.Identifier
@@ -12,6 +13,7 @@ object CozyBaking : ModInitializer {
 
 	override fun onInitialize() {
 		ModItems.init()
+		ModBlocks.init()
 	}
 
 	fun id(path: String): Identifier
