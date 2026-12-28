@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "baking:block/mill"
+    "model": "baking:item/mill"
   }
 }

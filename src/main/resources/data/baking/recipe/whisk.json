@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "i": "minecraft:iron_ingot",
+    "#": "minecraft:iron_nugget"
+  },
+  "pattern": [
+    " ##",
+    " i#",
+    "i  "
+  ],
+  "result": {
+    "id": "baking:whisk"
+  }
+}

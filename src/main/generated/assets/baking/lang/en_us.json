@@ -5,5 +5,8 @@
   "creativeTab.baking": "Cozy Baking",
   "item.baking.butter": "Butter",
   "item.baking.flour": "Flour",
-  "item.baking.mortar": "Mortar"
+  "item.baking.mortar": "Mortar",
+  "item.baking.spatula": "Spatula",
+  "item.baking.spoon": "Spoon",
+  "item.baking.whisk": "Whisk"
 }

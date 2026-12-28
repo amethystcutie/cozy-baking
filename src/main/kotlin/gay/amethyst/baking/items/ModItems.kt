@@ -33,13 +33,10 @@ object ModItems {
 
 	val FLOUR = register("flour").addToTab(CreativeModeTabs.INGREDIENTS)
 	val BUTTER = register("butter").addToTab(CreativeModeTabs.INGREDIENTS)
-	val MORTAR = register("mortar", { props -> object : Item(props) {
-		override fun getCraftingRemainder(stack: ItemStack): ItemStackTemplate? {
-			if (stack.maxDamage <= 0) return null
-			if (stack.damageValue + 1 >= stack.maxDamage) return null
-			return ItemStackTemplate.fromNonEmptyStack(stack.copy().also { it.damageValue++ })
-		}
-	} }, Item.Properties().stacksTo(1).durability(128)).addToTab(CreativeModeTabs.TOOLS_AND_UTILITIES)
+	val MORTAR = register("mortar", ::CraftingToolItem, Item.Properties().stacksTo(1).durability(128)).addToTab(CreativeModeTabs.TOOLS_AND_UTILITIES)
+	val SPOON = register("spoon", ::CraftingToolItem, Item.Properties().stacksTo(1).durability(128)).addToTab(CreativeModeTabs.TOOLS_AND_UTILITIES).set { model = ItemModel.HANDHELD }
+	val SPATULA = register("spatula", ::CraftingToolItem, Item.Properties().stacksTo(1).durability(128)).addToTab(CreativeModeTabs.TOOLS_AND_UTILITIES).set { model = ItemModel.HANDHELD }
+	val WHISK = register("whisk", ::CraftingToolItem, Item.Properties().stacksTo(1).durability(128)).addToTab(CreativeModeTabs.TOOLS_AND_UTILITIES).set { model = ItemModel.HANDHELD }
 
 	// ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
