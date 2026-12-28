@@ -75,6 +75,10 @@ tasks.withType<JavaCompile>().configureEach {
 	options.release = 25
 }
 
+tasks.withType<ProcessResources>().configureEach {
+	this.duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+}
+
 kotlin {
 	compilerOptions {
 		jvmTarget = JvmTarget.JVM_25

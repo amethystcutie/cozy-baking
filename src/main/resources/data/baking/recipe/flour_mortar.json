@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "#": "minecraft:wheat",
+    "o": "baking:mortar"
+  },
+  "pattern": [
+    "#",
+    "o"
+  ],
+  "result": {
+    "id": "baking:flour",
+    "count": 3
+  }
+}

@@ -27,6 +27,8 @@ object ModBlocks {
 		.addToTab(CreativeModeTabs.BUILDING_BLOCKS)
 	val MILL = register("mill", ::MillBlock, BlockBehaviour.Properties.ofFullCopy(Blocks.SPRUCE_PLANKS).noOcclusion()).noModel()
 		.addToTab(CreativeModeTabs.FUNCTIONAL_BLOCKS)
+	val MIXING_BOWL = register("mixing_bowl", ::MixingBowlBlock, Blocks.COPPER_BARS.waxed.unaffected).noModel()
+		.addToTab(CreativeModeTabs.FUNCTIONAL_BLOCKS)
 
 	// ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 

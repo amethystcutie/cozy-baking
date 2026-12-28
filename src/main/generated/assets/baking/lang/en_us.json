@@ -1,7 +1,9 @@
 {
   "block.baking.kitchen_tile": "Kitchen Tile",
   "block.baking.mill": "Mill",
+  "block.baking.mixing_bowl": "Mixing Bowl",
   "creativeTab.baking": "Cozy Baking",
   "item.baking.butter": "Butter",
-  "item.baking.flour": "Flour"
+  "item.baking.flour": "Flour",
+  "item.baking.mortar": "Mortar"
 }

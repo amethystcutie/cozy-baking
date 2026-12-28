@@ -15,6 +15,7 @@ import net.minecraft.world.item.CreativeModeTab
 import net.minecraft.world.item.CreativeModeTabs
 import net.minecraft.world.item.Item
 import net.minecraft.world.item.ItemStack
+import net.minecraft.world.item.ItemStackTemplate
 import net.minecraft.world.item.Items
 
 object ModItems {
@@ -32,6 +33,13 @@ object ModItems {
 
 	val FLOUR = register("flour").addToTab(CreativeModeTabs.INGREDIENTS)
 	val BUTTER = register("butter").addToTab(CreativeModeTabs.INGREDIENTS)
+	val MORTAR = register("mortar", { props -> object : Item(props) {
+		override fun getCraftingRemainder(stack: ItemStack): ItemStackTemplate? {
+			if (stack.maxDamage <= 0) return null
+			if (stack.damageValue + 1 >= stack.maxDamage) return null
+			return ItemStackTemplate.fromNonEmptyStack(stack.copy().also { it.damageValue++ })
+		}
+	} }, Item.Properties().stacksTo(1).durability(128)).addToTab(CreativeModeTabs.TOOLS_AND_UTILITIES)
 
 	// ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 

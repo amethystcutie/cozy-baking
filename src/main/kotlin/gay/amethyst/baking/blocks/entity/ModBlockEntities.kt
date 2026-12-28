@@ -14,6 +14,7 @@ object ModBlockEntities {
 	// ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 	val MILL = register("mill", ::MillBlockEntity, ModBlocks.MILL)
+    val MIXING_BOWL = register("mixing_bowl", ::MixingBowlBlockEntity, ModBlocks.MIXING_BOWL)
 
 	// ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
