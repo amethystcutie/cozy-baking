@@ -14,6 +14,7 @@ object CozyBaking : ModInitializer {
 	override fun onInitialize() {
 		ModBlocks.init()
 		ModItems.init()
+
 	}
 
 	fun id(path: String): Identifier

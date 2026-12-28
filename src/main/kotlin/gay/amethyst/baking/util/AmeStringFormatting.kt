@@ -1,4 +1,4 @@
-package gay.amethyst.baking.client.util
+package gay.amethyst.baking.util
 
 object AmeStringFormatting {
 	fun String.snakeToTitle() = this.split('_').joinToString(" ") { word ->

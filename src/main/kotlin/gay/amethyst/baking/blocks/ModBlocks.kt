@@ -25,7 +25,7 @@ object ModBlocks {
 
 	val KITCHEN_TILE = register("kitchen_tile", Blocks.POLISHED_CALCITE).set { model = BlockModel.CUBE_TILE }
 		.addToTab(CreativeModeTabs.BUILDING_BLOCKS)
-	val MILL = register("mill").noModel()
+	val MILL = register("mill", ::MillBlock, BlockBehaviour.Properties.ofFullCopy(Blocks.SPRUCE_PLANKS).noOcclusion()).noModel()
 		.addToTab(CreativeModeTabs.FUNCTIONAL_BLOCKS)
 
 	// ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
