@@ -11,6 +11,7 @@ import net.minecraft.resources.ResourceKey
 import net.minecraft.tags.TagKey
 import net.minecraft.world.item.BlockItem
 import net.minecraft.world.item.CreativeModeTab
+import net.minecraft.world.item.CreativeModeTabs
 import net.minecraft.world.item.Item
 import net.minecraft.world.level.block.Block
 import net.minecraft.world.level.block.Blocks
@@ -23,6 +24,9 @@ object ModBlocks {
 	// ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 	val KITCHEN_TILE = register("kitchen_tile", Blocks.POLISHED_CALCITE).set { model = BlockModel.CUBE_TILE }
+		.addToTab(CreativeModeTabs.BUILDING_BLOCKS)
+	val MILL = register("mill").noModel()
+		.addToTab(CreativeModeTabs.FUNCTIONAL_BLOCKS)
 
 	// ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 

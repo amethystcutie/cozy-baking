@@ -10,6 +10,16 @@ repositories {
 	maven {
 		url = uri("https://api.modrinth.com/maven")
 	}
+
+	exclusiveContent {
+		forRepository {
+			maven {
+				name = "GeckoLib"
+				url = uri("https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/")
+			}
+		}
+		filter { includeGroupAndSubgroups("com.geckolib") }
+	}
 }
 
 loom {
@@ -39,6 +49,8 @@ dependencies {
 	implementation("net.fabricmc.fabric-api:fabric-api:${providers.gradleProperty("fabric_api_version").get()}")
     implementation("net.fabricmc:fabric-language-kotlin:${providers.gradleProperty("fabric_kotlin_version").get()}")
 
+	// GeckoLib
+	implementation("com.geckolib:geckolib-fabric-${property("minecraft_version")}:${property("geckolib_version")}")
 
 	// Testing mods
 	localRuntime("maven.modrinth:sodium:mc26.4-0.9.4-fabric")
