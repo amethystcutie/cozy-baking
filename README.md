@@ -25,3 +25,6 @@ i recommend using [roughly enough items](https://modrinth.com/mod/rei)
 
 ## licence~
 this mod uses the mit licence
+
+
+made with ☕ for week 10 of hack club terra
