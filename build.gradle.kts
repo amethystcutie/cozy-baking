@@ -6,6 +6,8 @@ plugins {
 	id("org.jetbrains.kotlin.jvm") version "2.5.0"
 }
 
+version = "${providers.gradleProperty("version").get()}${providers.gradleProperty("commit").orNull.orEmpty()}"
+
 repositories {
 	maven {
 		url = uri("https://api.modrinth.com/maven")
