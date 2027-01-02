@@ -32,6 +32,7 @@ object ModBlocks {
 		.addToTab(CreativeModeTabs.FUNCTIONAL_BLOCKS).mineWithAxe()
 	val MIXING_BOWL = register("mixing_bowl", ::MixingBowlBlock, Blocks.COPPER_BARS.waxed.unaffected).noModel()
 		.addToTab(CreativeModeTabs.FUNCTIONAL_BLOCKS).mineWithPickaxe()
+    val STAINLESS_STEEL_BLOCK = register("stainless_steel_block", Blocks.IRON_BLOCK).mineWithPickaxe()
 
 	// ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -102,7 +103,10 @@ object ModBlocks {
 
 	fun Block.set(data: BlockData.() -> Unit) = this.also { blocks[this]?.data() }
 
-	fun Block.noModel() = this.also { blocks[this]?.model = BlockModel.NONE }
+	fun Block.noDatagen() = this.also { blocks[this]?.model = BlockModel.NONE }
+	fun Block.noModel() = this.also { blocks[this]?.model = BlockModel.NO_MODEL }
+	fun Block.genStateOnly() = this.also { blocks[this]?.model = BlockModel.STATE_ONLY }
+	fun Block.genItemOnly() = this.also { blocks[this]?.model = BlockModel.ITEM_ONLY }
 
 	fun Block.tag(vararg tags: TagKey<Block>) = this.also { blocks[this]?.blockTags?.addAll(tags) }
 	fun Block.tagItem(vararg tags: TagKey<Item>) = this.also { blocks[this]?.itemTags?.addAll(tags) }

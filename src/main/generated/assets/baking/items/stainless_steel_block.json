@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "baking:item/mill"
+    "model": "baking:block/stainless_steel_block"
   }
 }

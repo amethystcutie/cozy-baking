@@ -9,11 +9,14 @@ import net.fabricmc.fabric.api.client.datagen.v1.provider.FabricModelProvider
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput
 import net.minecraft.client.data.models.BlockModelGenerators
 import net.minecraft.client.data.models.ItemModelGenerators
+import net.minecraft.client.data.models.blockstates.MultiVariantGenerator
+import net.minecraft.client.data.models.model.ModelLocationUtils
 import net.minecraft.client.data.models.model.ModelTemplate
 import net.minecraft.client.data.models.model.ModelTemplates
 import net.minecraft.client.data.models.model.TextureMapping
 import net.minecraft.client.data.models.model.TextureSlot
 import net.minecraft.client.data.models.model.TexturedModel
+import net.minecraft.world.level.block.Block
 import java.util.*
 
 class ModModelProvider(output: FabricPackOutput) : FabricModelProvider(output) {
@@ -23,44 +26,35 @@ class ModModelProvider(output: FabricPackOutput) : FabricModelProvider(output) {
 	fun customItemParentTemplate(id: String) = customParentTemplate("item/$id")
 
 	override fun generateBlockStateModels(blockModelGenerators: BlockModelGenerators) {
+		fun noModel(block: Block, state: Boolean, item: Boolean) {
+			val modelLoc = ModelLocationUtils.getModelLocation(block)
+			if (state) blockModelGenerators.blockStateOutput.accept(
+				MultiVariantGenerator.dispatch(block, BlockModelGenerators.plainVariant(modelLoc))
+			)
+			if (item) blockModelGenerators.registerSimpleItemModel(block, modelLoc)
+		}
+
 		ModBlocks.blocks.forEach { [block, data] ->
+
 			val model = when (data.model) {
 				BlockModel.NONE -> { return@forEach }
-				BlockModel.CUBE -> TexturedModel.CUBE
-				BlockModel.CUBE_INNER_FACES -> TexturedModel.CUBE_INNER_FACES
-				BlockModel.CUBE_MIRRORED -> TexturedModel.CUBE_MIRRORED
-				BlockModel.COLUMN -> TexturedModel.COLUMN
-				BlockModel.COLUMN_HORIZONTAL -> TexturedModel.COLUMN_HORIZONTAL
-				BlockModel.CUBE_BOTTOM_TOP -> TexturedModel.CUBE_BOTTOM_TOP
-				BlockModel.CUBE_BOTTOM_TOP_INDENTED -> TexturedModel.CUBE_BOTTOM_TOP_INDENTED
-				BlockModel.ORIENTABLE_ONLY_TOP -> TexturedModel.ORIENTABLE_ONLY_TOP
-				BlockModel.ORIENTABLE -> TexturedModel.ORIENTABLE
-				BlockModel.CARPET -> TexturedModel.CARPET
-				BlockModel.MOSSY_CARPET_SIDE -> TexturedModel.MOSSY_CARPET_SIDE
-				BlockModel.FLOWERBED_1 -> TexturedModel.FLOWERBED_1
-				BlockModel.FLOWERBED_2 -> TexturedModel.FLOWERBED_2
-				BlockModel.FLOWERBED_3 -> TexturedModel.FLOWERBED_3
-				BlockModel.FLOWERBED_4 -> TexturedModel.FLOWERBED_4
-				BlockModel.LEAF_LITTER_1 -> TexturedModel.LEAF_LITTER_1
-				BlockModel.LEAF_LITTER_2 -> TexturedModel.LEAF_LITTER_2
-				BlockModel.LEAF_LITTER_3 -> TexturedModel.LEAF_LITTER_3
-				BlockModel.LEAF_LITTER_4 -> TexturedModel.LEAF_LITTER_4
-				BlockModel.GLAZED_TERRACOTTA -> TexturedModel.GLAZED_TERRACOTTA
-				BlockModel.CORAL_FAN -> TexturedModel.CORAL_FAN
-				BlockModel.ANVIL -> TexturedModel.ANVIL
-				BlockModel.LEAVES -> TexturedModel.LEAVES
-				BlockModel.LANTERN -> TexturedModel.LANTERN
-				BlockModel.HANGING_LANTERN -> TexturedModel.HANGING_LANTERN
-				BlockModel.CHAIN -> TexturedModel.CHAIN
-				BlockModel.SEAGRASS -> TexturedModel.SEAGRASS
-				BlockModel.COLUMN_ALT -> TexturedModel.COLUMN_ALT
-				BlockModel.COLUMN_HORIZONTAL_ALT -> TexturedModel.COLUMN_HORIZONTAL_ALT
-				BlockModel.TOP_BOTTOM_WITH_WALL -> TexturedModel.TOP_BOTTOM_WITH_WALL
-				BlockModel.COLUMN_WITH_WALL -> TexturedModel.COLUMN_WITH_WALL
-
-
 				BlockModel.CUBE_TILE -> customBlockParentTemplate("cube_tile")
-			}
+
+				BlockModel.STATE_ONLY -> noModel(block, state = true, item = false)
+				BlockModel.ITEM_ONLY -> noModel(block, state = true, item = true)
+				BlockModel.NO_MODEL -> noModel(block, state = true, item = true)
+
+				else -> {
+					val name = data.model.name
+
+					try {
+						TexturedModel::class.java.getField(name).get(null) as TexturedModel.Provider
+					} catch (e: Exception) {
+						CozyBaking.LOGGER.warn(e.toString())
+						TexturedModel.CUBE
+					}
+				}
+			} as? TexturedModel.Provider ?: return@forEach
 
 			if (data.translucent) {
 				model.updateTexture { it.forceAllTranslucent() }
