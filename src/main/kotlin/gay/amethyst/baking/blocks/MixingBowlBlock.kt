@@ -1,7 +1,9 @@
 package gay.amethyst.baking.blocks
 
 import gay.amethyst.baking.blocks.entity.MixingBowlBlockEntity
+import gay.amethyst.baking.items.ModItems
 import net.minecraft.core.BlockPos
+import net.minecraft.server.level.ServerLevel
 import net.minecraft.world.InteractionHand
 import net.minecraft.world.InteractionResult
 import net.minecraft.world.entity.player.Player
@@ -59,7 +61,8 @@ class MixingBowlBlock(properties: Properties) : Block(properties), EntityBlock {
 			if (level.isClientSide) {
 				return if (!bowl.isEmpty) InteractionResult.SUCCESS else InteractionResult.PASS
 			} else {
-				val removed = bowl.removeLastStack(1)
+				val removed = if (player.isCrouching) bowl.removeLastStack()
+				else bowl.removeLastStack(1)
 				if (!removed.isEmpty) {
 					player.addItem(removed)
 					return InteractionResult.SUCCESS
@@ -67,8 +70,14 @@ class MixingBowlBlock(properties: Properties) : Block(properties), EntityBlock {
 				return InteractionResult.PASS
 			}
 		} else {
-			if (!level.isClientSide) return if (bowl.addItem(stack.split(1))) InteractionResult.SUCCESS else InteractionResult.FAIL
-			return InteractionResult.SUCCESS
+			if (level.isClientSide) {
+				return InteractionResult.SUCCESS
+			}
+			return if (stack.`is`(ModItems.SPOON)) {
+				if (bowl.craft(level as ServerLevel)) InteractionResult.SUCCESS
+				else InteractionResult.FAIL
+			} else if (bowl.addItem(stack.split(1))) InteractionResult.SUCCESS
+			else InteractionResult.FAIL
 		}
 	}
 }

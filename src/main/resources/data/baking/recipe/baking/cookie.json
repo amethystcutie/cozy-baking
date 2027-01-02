@@ -1,0 +1,19 @@
+{
+  "type": "baking:baking",
+  "ingredients": [
+    {
+      "id": "baking:flour",
+      "count": 4
+    },
+    {
+      "id": "baking:butter",
+      "count": 2
+    },
+    "#c:eggs",
+    "minecraft:cocoa_beans"
+  ],
+  "yield": {
+    "id": "minecraft:cookie",
+    "count": 12
+  }
+}
