@@ -1,7 +1,7 @@
 package gay.amethyst.baking.client.data
 
 import gay.amethyst.baking.blocks.ModBlocks
-import gay.amethyst.baking.util.AmeStringFormatting.snakeToTitle
+import gay.amethyst.baking.util.text.AmeStringFormatting.snakeToTitle
 import gay.amethyst.baking.items.ModItems
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricLanguageProvider

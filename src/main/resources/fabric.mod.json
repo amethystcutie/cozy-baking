@@ -29,9 +29,13 @@
 		],
 		"fabric-datagen": [
 			{
-				"value": "gay.amethyst.baking.client.CozyBakingDataGenerator",
+				"value": "gay.amethyst.baking.client.CozyBakingClientDataGenerator",
 				"adapter": "kotlin"
-			}
+			},
+            {
+              "value": "gay.amethyst.baking.CozyBakingDataGenerator",
+              "adapter": "kotlin"
+            }
 		]
 	},
 	"mixins": [

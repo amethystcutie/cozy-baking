@@ -2,6 +2,9 @@ package gay.amethyst.baking.blocks
 
 import gay.amethyst.baking.CozyBaking
 import gay.amethyst.baking.items.ModItems.addToTab
+import gay.amethyst.baking.util.block.BlockModel
+import gay.amethyst.baking.util.block.BlockModelType
+import gay.amethyst.baking.util.block.Drop
 import net.minecraft.core.Registry
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.core.registries.Registries
@@ -24,11 +27,11 @@ object ModBlocks {
 	// ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 	val KITCHEN_TILE = register("kitchen_tile", Blocks.POLISHED_CALCITE).set { model = BlockModel.CUBE_TILE }
-		.addToTab(CreativeModeTabs.BUILDING_BLOCKS)
+		.addToTab(CreativeModeTabs.BUILDING_BLOCKS).mineWithPickaxe()
 	val MILL = register("mill", ::MillBlock, BlockBehaviour.Properties.ofFullCopy(Blocks.SPRUCE_PLANKS).noOcclusion()).noModel()
-		.addToTab(CreativeModeTabs.FUNCTIONAL_BLOCKS)
+		.addToTab(CreativeModeTabs.FUNCTIONAL_BLOCKS).mineWithAxe()
 	val MIXING_BOWL = register("mixing_bowl", ::MixingBowlBlock, Blocks.COPPER_BARS.waxed.unaffected).noModel()
-		.addToTab(CreativeModeTabs.FUNCTIONAL_BLOCKS)
+		.addToTab(CreativeModeTabs.FUNCTIONAL_BLOCKS).mineWithPickaxe()
 
 	// ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -119,4 +122,12 @@ object ModBlocks {
 		val blockTags: MutableList<TagKey<Block>> = mutableListOf()
 		var drops: Drop = Drop.DropSelf
 	}
+
+	fun Block.mineWithPickaxe() = tag("minecraft:mineable/pickaxe")
+	fun Block.mineWithAxe() = tag("minecraft:mineable/axe")
+	fun Block.mineWithShovel() = tag("minecraft:mineable/shovel")
+	fun Block.mineWithHoe() = tag("minecraft:mineable/hoe")
+	fun Block.needsStoneTool() = tag("minecraft:needs_stone_tool")
+	fun Block.needsIronTool() = tag("minecraft:needs_iron_tool")
+	fun Block.needsDiamondTool() = tag("minecraft:needs_diamond_tool")
 }

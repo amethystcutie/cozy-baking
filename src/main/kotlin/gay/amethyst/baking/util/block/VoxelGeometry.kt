@@ -1,4 +1,4 @@
-package gay.amethyst.baking.util
+package gay.amethyst.baking.util.block
 
 import net.minecraft.core.Direction
 import net.minecraft.world.phys.shapes.Shapes

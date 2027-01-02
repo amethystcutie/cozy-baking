@@ -1,8 +1,8 @@
 package gay.amethyst.baking.client.data
 
 import gay.amethyst.baking.CozyBaking
-import gay.amethyst.baking.blocks.BlockModel
-import gay.amethyst.baking.blocks.BlockModelType
+import gay.amethyst.baking.util.block.BlockModel
+import gay.amethyst.baking.util.block.BlockModelType
 import gay.amethyst.baking.blocks.ModBlocks
 import gay.amethyst.baking.items.ModItems
 import net.fabricmc.fabric.api.client.datagen.v1.provider.FabricModelProvider
@@ -14,7 +14,6 @@ import net.minecraft.client.data.models.model.ModelTemplates
 import net.minecraft.client.data.models.model.TextureMapping
 import net.minecraft.client.data.models.model.TextureSlot
 import net.minecraft.client.data.models.model.TexturedModel
-import net.minecraft.resources.Identifier
 import java.util.*
 
 class ModModelProvider(output: FabricPackOutput) : FabricModelProvider(output) {

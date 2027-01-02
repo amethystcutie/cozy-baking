@@ -1,6 +1,5 @@
 package gay.amethyst.baking.blocks
 
-import gay.amethyst.baking.CozyBaking
 import gay.amethyst.baking.blocks.entity.MixingBowlBlockEntity
 import net.minecraft.core.BlockPos
 import net.minecraft.world.InteractionHand
@@ -57,12 +56,10 @@ class MixingBowlBlock(properties: Properties) : Block(properties), EntityBlock {
 		val bowl = level.getBlockEntity(pos) as MixingBowlBlockEntity
 
 		if (stack.isEmpty) {
-			val bowl = level.getBlockEntity(pos) as MixingBowlBlockEntity
-
 			if (level.isClientSide) {
 				return if (!bowl.isEmpty) InteractionResult.SUCCESS else InteractionResult.PASS
 			} else {
-				val removed = bowl.removeLastItem()
+				val removed = bowl.removeLastStack(1)
 				if (!removed.isEmpty) {
 					player.addItem(removed)
 					return InteractionResult.SUCCESS
@@ -70,7 +67,7 @@ class MixingBowlBlock(properties: Properties) : Block(properties), EntityBlock {
 				return InteractionResult.PASS
 			}
 		} else {
-			if (!level.isClientSide) return if (bowl.addOneItem(stack)) InteractionResult.SUCCESS else InteractionResult.FAIL
+			if (!level.isClientSide) return if (bowl.addItem(stack.split(1))) InteractionResult.SUCCESS else InteractionResult.FAIL
 			return InteractionResult.SUCCESS
 		}
 	}

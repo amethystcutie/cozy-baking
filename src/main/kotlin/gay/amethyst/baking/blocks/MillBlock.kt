@@ -1,7 +1,7 @@
 package gay.amethyst.baking.blocks
 
 import gay.amethyst.baking.blocks.entity.MillBlockEntity
-import gay.amethyst.baking.util.rotateY
+import gay.amethyst.baking.util.block.rotateY
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
 import net.minecraft.world.item.context.BlockPlaceContext

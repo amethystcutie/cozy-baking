@@ -1,4 +1,4 @@
-package gay.amethyst.baking.blocks
+package gay.amethyst.baking.util.block
 
 import net.minecraft.core.Holder
 import net.minecraft.world.item.Item

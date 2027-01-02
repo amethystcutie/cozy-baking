@@ -1,0 +1,42 @@
+package gay.amethyst.baking.datagen
+
+import gay.amethyst.baking.blocks.ModBlocks
+import gay.amethyst.baking.items.ModItems
+import gay.amethyst.baking.items.ModItems.id
+import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput
+import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagsProvider
+import net.minecraft.core.HolderLookup
+import net.minecraft.core.registries.Registries
+import net.minecraft.resources.Identifier
+import net.minecraft.resources.ResourceKey
+import net.minecraft.tags.TagKey
+import net.minecraft.world.item.Item
+import java.util.concurrent.CompletableFuture
+
+class ModItemTagProvider(output: FabricPackOutput, registriesFuture: CompletableFuture<HolderLookup.Provider>) :
+	FabricTagsProvider.ItemTagsProvider(output, registriesFuture) {
+	val tags: MutableMap<TagKey<Item>, MutableSet<Identifier>> = mutableMapOf()
+
+	override fun addTags(registries: HolderLookup.Provider) {
+		tags.clear()
+
+		ModItems.items.forEach { [item, data] ->
+			data.tags.forEach {
+				tags.getOrPut(it) { mutableSetOf() }.add(item.id)
+			}
+		}
+
+		ModBlocks.blocks.forEach { [block, data] ->
+			data.itemTags.forEach {
+				tags.getOrPut(it) { mutableSetOf() }.add(block.asItem().id)
+			}
+		}
+
+		tags.forEach { [tag, itemKeys] ->
+			builder(tag)
+				.add(*itemKeys.map { ResourceKey.create(Registries.ITEM, it) }.toTypedArray())
+				.setReplace(false)
+
+		}
+	}
+}
