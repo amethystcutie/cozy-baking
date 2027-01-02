@@ -21,10 +21,19 @@ jobs:
           distribution: 'microsoft'
       - name: make gradle wrapper executable
         run: chmod +x ./gradlew
+      - name: resolve version
+        run: echo "VERSION=$(sed -n 's/^version=//p' gradle.properties)" >> "$GITHUB_ENV"
       - name: build
         run: ./gradlew build
-      - name: capture build artifacts
+      - name: upload mod jar
         uses: actions/upload-artifact@v7
         with:
-          name: Artifacts
-          path: build/libs/
+          name: baking-${{ env.VERSION }}+${GITHUB_SHA::7}.jar
+          path: build/libs/baking-${{ env.VERSION }}.jar
+          archive: false
+      - name: upload sources jar
+        uses: actions/upload-artifact@v7
+        with:
+          name: baking-${{ env.VERSION }}+${GITHUB_SHA::7}-sources.jar
+          path: build/libs/baking-${{ env.VERSION }}-sources.jar
+          archive: false
